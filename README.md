@@ -1,5 +1,8 @@
 # 个人主页 · Personal Website
 
+> **已上线**：<https://jmldexiaokeai.github.io/personal-website/>
+> 仓库：<https://github.com/jmldexiaokeai/personal-website>
+
 一个**纯 HTML / CSS / JavaScript** 编写、无需任何框架与构建工具的个人网站。
 双击 `index.html` 就能在浏览器里打开。
 
