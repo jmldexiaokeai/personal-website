@@ -1,0 +1,7 @@
+tools/
+personal-website-deploy.zip
+*.log
+*.log.err
+.preview-*.png
+.dog-*.png
+.live-*.png

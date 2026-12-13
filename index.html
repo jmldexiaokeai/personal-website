@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你的名字 · 个人主页</title>
+  <meta name="description" content="你的名字的个人主页 —— 前端开发 / 独立创作者 / 终身学习者。" />
+  <meta name="theme-color" content="#0b0f19" />
+  <!-- 尽早确定主题并标记 JS 可用：
+       1) 避免先渲染深色再切浅色的闪烁；2) 脚本失效时内容保持可见 -->
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      doc.classList.add("js");
+      var saved = null;
+      try {
+        saved = localStorage.getItem("personal-site-theme");
+      } catch (err) {
+        saved = null;
+      }
+      if (saved !== "dark" && saved !== "light") {
+        saved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      doc.setAttribute("data-theme", saved);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236366f1'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial'>Y</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 顶部滚动进度条 -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===================== 导航栏 ===================== -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="logo" href="#home">
+        <span class="logo-mark">Y</span>
+        <span class="logo-text">你的名字</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="#home" class="nav-link active">首页</a>
+        <a href="#about" class="nav-link">关于</a>
+        <a href="#skills" class="nav-link">技能</a>
+        <a href="#projects" class="nav-link">项目</a>
+        <a href="#experience" class="nav-link">经历</a>
+        <a href="#dog" class="nav-link">狗东西</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换浅色 / 深色主题" title="切换浅色 / 深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.6A8.5 8.5 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 首屏 ===================== -->
+    <section class="hero section" id="home">
+      <div class="bg-blobs" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+      </div>
+      <div class="bg-grid" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span>你好，我是</p>
+          <h1 class="hero-title">你的名字<span class="accent">.</span></h1>
+          <h2 class="hero-subtitle">
+            <span id="typewriter"></span><span class="caret" aria-hidden="true"></span>
+          </h2>
+          <p class="hero-desc">
+            我用代码把想法变成能被人真实使用的产品。喜欢干净的界面、
+            恰到好处的动效，以及那些「用起来顺手」的小细节。
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              查看我的作品
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">与我联系</a>
+          </div>
+          <div class="socials" aria-label="社交链接">
+            <a class="social-link" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8A11.2 11.2 0 0 0 .8 12.05c0 4.97 3.2 9.18 7.65 10.67.56.1.77-.25.77-.54v-1.9c-3.1.68-3.77-1.32-3.77-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.17 1.72 1.17 1 1.73 2.63 1.23 3.27.94.1-.73.4-1.23.72-1.51-2.48-.28-5.08-1.25-5.08-5.55 0-1.22.43-2.22 1.14-3-.11-.29-.5-1.44.11-3 0 0 .94-.3 3.08 1.15a10.6 10.6 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.61 1.56.23 2.71.11 3 .71.78 1.14 1.78 1.14 3 0 4.31-2.61 5.27-5.1 5.54.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.21 11.21 0 0 0 23.2 12.05A11.2 11.2 0 0 0 12 .8z" /></svg>
+            </a>
+            <a class="social-link" href="mailto:hello@example.com" aria-label="邮箱" title="发送邮件">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3" /><path d="m3.5 7.5 8.5 6 8.5-6" /></svg>
+            </a>
+            <a class="social-link" href="https://weibo.com/" target="_blank" rel="noopener" aria-label="微博" title="微博">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.1 20.6c-4.3.4-8.1-1.6-8.5-4.5-.3-1.9.6-3.8 2.4-5.3 1.9-1.6 4.3-2.4 6.4-2.2.6 0 1 .1 1.4.2.2.1.4 0 .4-.2.1-.6.3-1.3.6-1.9.1-.3.3-.5.6-.6 1.2-.4 2.4-.5 3.5-.2.3.1.4.3.3.6-.1.4-.2.8-.2 1.2 0 .3.2.4.5.4.9-.1 1.8.1 2.6.5.3.2.4.4.2.7-.5.8-.9 1.6-1.1 2.4-.1.4 0 .7.2 1 .8 1 1.1 2.1.9 3.3-.5 2.7-3.8 4.6-7.8 4.9h-2.5zm.3-3.1c2.1-.2 3.6-1.2 3.9-2.6.3-1.4-.6-2.7-2.3-3.2-1.7-.5-3.7 0-5 1.2-1.2 1.1-1.5 2.5-1 3.5.5 1 2.2 1.4 4.4 1.1z" /><circle cx="19.4" cy="4.9" r="1.8" fill="currentColor" opacity=".7" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+              <span class="code-file">about-me.json</span>
+            </div>
+            <pre class="code-body"><code><span class="c-punc">{</span>
+  <span class="c-key">"name"</span><span class="c-punc">:</span> <span class="c-str">"你的名字"</span><span class="c-punc">,</span>
+  <span class="c-key">"role"</span><span class="c-punc">:</span> <span class="c-str">"Frontend Developer"</span><span class="c-punc">,</span>
+  <span class="c-key">"city"</span><span class="c-punc">:</span> <span class="c-str">"你的城市"</span><span class="c-punc">,</span>
+  <span class="c-key">"stack"</span><span class="c-punc">:</span> <span class="c-punc">[</span><span class="c-str">"HTML"</span><span class="c-punc">,</span> <span class="c-str">"CSS"</span><span class="c-punc">,</span> <span class="c-str">"JS"</span><span class="c-punc">],</span>
+  <span class="c-key">"coffee"</span><span class="c-punc">:</span> <span class="c-num">∞</span><span class="c-punc">,</span>
+  <span class="c-key">"openToWork"</span><span class="c-punc">:</span> <span class="c-bool">true</span>
+<span class="c-punc">}</span></code></pre>
+          </div>
+          <div class="float-badge badge-1">🚀 热爱构建</div>
+          <div class="float-badge badge-2">💡 持续学习</div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#about" aria-label="向下滚动">
+        <span class="mouse"><i></i></span>
+        向下滚动
+      </a>
+    </section>
+
+    <!-- ===================== 关于我 ===================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">01 — 关于我</span>
+          <h2 class="section-title">把想法变成<span class="grad-text">现实</span></h2>
+          <p class="section-desc">一个喜欢折腾、也愿意把事情做到底的人。</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              你好，我是 <strong>你的名字</strong>。我是一名
+              <strong>前端开发者</strong>，同时也是一位热爱记录与分享的
+              <strong>独立创作者</strong>。
+            </p>
+            <p>
+              我关注的不只是「能不能用」，而是「用起来舒不舒服」。从像素级的间距，
+              到键盘操作的顺滑感，我喜欢打磨那些用户说不清、但一定能感觉到的细节。
+            </p>
+            <p>
+              工作之外，我会写点小工具、读一些书、偶尔拍拍照。
+              如果你正在做一个有趣的项目，欢迎随时找我聊聊。
+            </p>
+
+            <div class="about-tags">
+              <span class="chip">✨ 注重细节</span>
+              <span class="chip">🧩 喜欢拆解问题</span>
+              <span class="chip">🌱 终身学习</span>
+            </div>
+          </div>
+
+          <ul class="about-facts reveal">
+            <li>
+              <span class="fact-label">坐标</span>
+              <span class="fact-value">中国 · 你的城市</span>
+            </li>
+            <li>
+              <span class="fact-label">职业</span>
+              <span class="fact-value">前端开发工程师</span>
+            </li>
+            <li>
+              <span class="fact-label">邮箱</span>
+              <span class="fact-value">hello@example.com</span>
+            </li>
+            <li>
+              <span class="fact-label">兴趣</span>
+              <span class="fact-value">设计 · 摄影 · 咖啡</span>
+            </li>
+            <li>
+              <span class="fact-label">状态</span>
+              <span class="fact-value"><span class="status-dot"></span>可接受新的合作</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 技能 ===================== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">02 — 技能</span>
+          <h2 class="section-title">我熟悉的<span class="grad-text">工具箱</span></h2>
+          <p class="section-desc">不追求全知全能，只把常用的几样打磨得足够顺手。</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon">🎨</span>
+              <h3>前端开发</h3>
+            </div>
+            <ul class="skill-list">
+              <li>
+                <div class="skill-top"><span>HTML / CSS</span><span>95%</span></div>
+                <div class="skill-bar"><i data-width="95"></i></div>
+              </li>
+              <li>
+                <div class="skill-top"><span>JavaScript / TypeScript</span><span>88%</span></div>
+                <div class="skill-bar"><i data-width="88"></i></div>
+              </li>
+              <li>
+                <div class="skill-top"><span>React / Vue</span><span>82%</span></div>
+                <div class="skill-bar"><i data-width="82"></i></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon">⚙️</span>
+              <h3>后端与工程</h3>
+            </div>
+            <ul class="skill-list">
+              <li>
+                <div class="skill-top"><span>Node.js</span><span>75%</span></div>
+                <div class="skill-bar"><i data-width="75"></i></div>
+              </li>
+              <li>
+                <div class="skill-top"><span>Python</span><span>70%</span></div>
+                <div class="skill-bar"><i data-width="70"></i></div>
+              </li>
+              <li>
+                <div class="skill-top"><span>Git / CI/CD</span><span>80%</span></div>
+                <div class="skill-bar"><i data-width="80"></i></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon">✏️</span>
+              <h3>设计与其他</h3>
+            </div>
+            <ul class="skill-list">
+              <li>
+                <div class="skill-top"><span>UI / 交互设计</span><span>78%</span></div>
+                <div class="skill-bar"><i data-width="78"></i></div>
+              </li>
+              <li>
+                <div class="skill-top"><span>Figma</span><span>72%</span></div>
+                <div class="skill-bar"><i data-width="72"></i></div>
+              </li>
+              <li>
+                <div class="skill-top"><span>写作 / 表达</span><span>85%</span></div>
+                <div class="skill-bar"><i data-width="85"></i></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 项目作品 ===================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">03 — 项目</span>
+          <h2 class="section-title">近期<span class="grad-text">作品</span></h2>
+          <p class="section-desc">每个项目都是一次把想法落地的练习。</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-1"><span>🕹️</span></div>
+            <div class="project-body">
+              <h3 class="project-title">贪吃蛇 · 霓虹版</h3>
+              <p class="project-desc">用 HTML5 Canvas 重写的经典小游戏，支持键盘与触摸操作，带连击与粒子特效。</p>
+              <ul class="project-tags">
+                <li>Canvas</li><li>JavaScript</li><li>游戏</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="link-arrow">在线体验
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+                <a href="#" class="link-muted">源码</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-2"><span>🧠</span></div>
+            <div class="project-body">
+              <h3 class="project-title">五子棋 AI 对弈</h3>
+              <p class="project-desc">带极小化极大搜索与启发式评估的五子棋，人机对弈体验流畅，棋力稳定。</p>
+              <ul class="project-tags">
+                <li>算法</li><li>AI</li><li>交互</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="link-arrow">在线体验
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+                <a href="#" class="link-muted">源码</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-3"><span>📊</span></div>
+            <div class="project-body">
+              <h3 class="project-title">数据看板组件库</h3>
+              <p class="project-desc">一套轻量的可视化组件，包含折线、柱状与环形图，支持主题切换与响应式布局。</p>
+              <ul class="project-tags">
+                <li>组件化</li><li>可视化</li><li>SVG</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="link-arrow">查看文档
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+                <a href="#" class="link-muted">源码</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-4"><span>📝</span></div>
+            <div class="project-body">
+              <h3 class="project-title">极简笔记工具</h3>
+              <p class="project-desc">离线优先的 Markdown 笔记应用，数据保存在本地，支持全文搜索与导出。</p>
+              <ul class="project-tags">
+                <li>Markdown</li><li>本地存储</li><li>效率</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="link-arrow">在线体验
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+                <a href="#" class="link-muted">源码</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 经历 & 数据 ===================== -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">04 — 经历</span>
+          <h2 class="section-title">一路走来的<span class="grad-text">脚印</span></h2>
+          <p class="section-desc">从第一行 Hello World，到现在做完整的产品。</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2024 — 至今</span>
+              <h3>前端开发工程师</h3>
+              <p>负责产品核心页面的开发与性能优化，主导设计系统落地，首屏加载时间下降约 40%。</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2023 — 2024</span>
+              <h3>独立项目实践</h3>
+              <p>完成多个个人项目，涵盖小游戏、数据可视化与效率工具，累计获得上千次访问。</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2022 — 2023</span>
+              <h3>实习 / 自由职业</h3>
+              <p>参与多个中小型网站的重构与维护，学习需求沟通、交付节奏与代码规范。</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">更早</span>
+              <h3>开始学习编程</h3>
+              <p>从 HTML 与 CSS 起步，做出第一个属于自己的网页，从此爱上「创造」这件事。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <strong class="stat-num" data-target="28" data-suffix="+">0</strong>
+            <span class="stat-label">完成的项目</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong class="stat-num" data-target="120" data-suffix="k+">0</strong>
+            <span class="stat-label">写过的代码行</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong class="stat-num" data-target="4" data-suffix=" 年">0</strong>
+            <span class="stat-label">开发经验</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong class="stat-num" data-target="999" data-suffix=" ☕">0</strong>
+            <span class="stat-label">喝掉的咖啡</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 倒霉的狗东西 ===================== -->
+    <section class="section dog-section" id="dog">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">05 — 彩蛋</span>
+          <h2 class="section-title glitch-title">倒霉的<span class="grad-text">狗东西</span></h2>
+          <p class="section-desc">
+            全站唯一指定出气筒。它什么都没做错，但它就是倒霉。
+            <br />（以下动图由他的真实照片鬼畜而成，段子均为网上常见梗）
+          </p>
+        </div>
+
+        <div class="dog-grid">
+          <div class="dog-stage reveal" id="dogStage">
+            <div class="dog-frame" id="dogFrame" role="button" tabindex="0" aria-label="给他一拳：让狗东西抖一下并换一句段子">
+              <img class="dog-photo" src="assets/dog.jpg" alt="倒霉的狗东西 · 照片" width="360" height="360" />
+              <img class="dog-gif" id="dogGif" alt="" aria-hidden="true" data-src="assets/dog-meme.gif" width="360" height="360" />
+              <span class="dog-caption" id="dogCaption" aria-hidden="true">狗东西！</span>
+              <span class="dog-flash" aria-hidden="true"></span>
+              <span class="dog-live"><i></i>鬼畜中</span>
+            </div>
+            <p class="dog-hint">点它一下试试（轻点，别太用力）</p>
+          </div>
+
+          <div class="dog-panel reveal">
+            <div class="dog-say" id="dogSay" aria-live="polite">
+              <span class="dog-say-label">本汪说</span>
+              <p id="dogQuote">狗东西，又在偷吃？</p>
+            </div>
+
+            <div class="dog-actions">
+              <button class="btn btn-primary" id="dogScold" type="button">再骂一句</button>
+              <button class="btn btn-ghost" id="dogHit" type="button">💥 给他一拳</button>
+            </div>
+
+            <div class="dog-meta">
+              <div class="dog-count">
+                <strong id="dogCount">0</strong>
+                <span>次挨骂（今天）</span>
+              </div>
+              <div class="dog-meter-wrap">
+                <span class="dog-meter-label">倒霉指数</span>
+                <div class="dog-meter"><i id="dogMeter"></i></div>
+              </div>
+            </div>
+
+            <ul class="dog-quotes">
+              <li>“这狗东西，一天到晚就知道睡。”</li>
+              <li>“我裂开了，真的裂开了。”</li>
+              <li>“本汪委屈，但本汪不说。”</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 联系 ===================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="section-tag">06 — 联系</span>
+          <h2 class="contact-title">有想法？<span class="grad-text">我们聊聊。</span></h2>
+          <p class="contact-desc">
+            无论是项目合作、技术交流，还是只想打个招呼，我都很乐意收到你的消息。
+            通常我会在 24 小时内回复。
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-lg" href="mailto:hello@example.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3" /><path d="m3.5 7.5 8.5 6 8.5-6" /></svg>
+              发送邮件
+            </a>
+            <button class="btn btn-ghost btn-lg" type="button" id="copyEmail" data-email="hello@example.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14" /></svg>
+              复制邮箱
+            </button>
+          </div>
+          <ul class="contact-socials">
+            <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://weibo.com/" target="_blank" rel="noopener">微博</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> 你的名字 · 用 ❤️ 与代码手写而成</p>
+      <p class="footer-note">本页面无需任何框架，纯 HTML / CSS / JavaScript 构建。</p>
+    </div>
+  </footer>
+
+  <!-- 返回顶部 -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+  </button>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
